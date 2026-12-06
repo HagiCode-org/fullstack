@@ -53,6 +53,7 @@ Requires Node.js 24 or newer (`engines`).
 ## CI and Deployment
 
 - `.github/workflows/fullstack-deploy-gh-pages.yml`: on push to `main` and on manual dispatch. It runs `pnpm install --frozen-lockfile`, a lockfile stability check, `check:registry`, `verify`, then assembles and uploads the gh-pages payload and warms the deployment domains.
+- `.gitea/workflows/sync-main.yml` (NAS Gitea): on push to `main`, every 30 minutes and on manual dispatch. It fast-forwards GitHub's `main` to the NAS `main` and never force-pushes or mirrors; it needs the secret `GH_SYNC_TOKEN`.
 
 ## Package Management
 
