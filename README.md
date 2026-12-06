@@ -13,6 +13,19 @@ Start from zero, follow one short lesson at a time, and keep your place as you g
 - **Ten interface languages.** English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish, Brazilian Portuguese and Russian. A lesson that has no translation yet is shown in English with a notice saying so.
 - **A light and dark theme toggle.** Without a saved choice, the theme follows your system setting.
 
+## Run locally
+
+Requires Node.js 24 or newer. Enable pnpm once with `corepack enable`, then:
+
+```bash
+pnpm install
+pnpm run dev      # local dev server (astro dev)
+pnpm run verify   # build the site, then check its foundation
+pnpm test         # unit tests for the scripts
+```
+
+The content checks (`check:content`, `check:quizzes`, `check:sources`) are described under "Sources and checks" below.
+
 ## PostHog events
 
 When PostHog is loaded and the visitor has not opted out, the progress writer sends two events. Both are sent from the progress store in `src/lib/progress.ts`, through the site's capture wrapper in `src/lib/posthog-events.ts`.
