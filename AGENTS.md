@@ -49,6 +49,7 @@ Requires Node.js 24 or newer (`engines`).
 - Analytics: the progress store sends only `lesson_marked_read` and `course_completed`, with public course and lesson ids. Never send lesson text, notes, URLs or raw storage contents. A `data-ga-*` click may also produce `cta_click`; dashboards must not add these events to `cta_click` counts (see `README.md`).
 - Progress is kept in the browser only. Blocked storage or a failed write leaves progress working in memory and sends nothing.
 - Do not commit `package-lock.json`, `.env` files or a registry mirror URL.
+- Git: workflow form `local-hub-source` (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub. `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only, on push and every 30 minutes). Never push to the GitHub remote directly, and never force-push.
 
 ## CI and Deployment
 
