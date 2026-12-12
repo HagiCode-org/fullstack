@@ -38,7 +38,8 @@ export default defineConfig({
         },
     },
     integrations: [
-        hagilight(),
+        // PostHog, Google Analytics and 51LA are composed in BaseLayout.astro with one consent popup, so the integration's own PostHog and popup are off here.
+        hagilight({ analytics: { posthog: { enabled: false } } }),
         hagilightFavicon(),
         // React renders the shadcn components to static HTML at build time. No client:* directive is used.
         react(),
