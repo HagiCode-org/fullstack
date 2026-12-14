@@ -26,6 +26,15 @@ pnpm test         # unit tests for the scripts
 
 The content checks (`check:content`, `check:quizzes`, `check:sources`) are described under "Sources and checks" below.
 
+## Directory
+
+- `src/courses/<course-id>/`: the outline and the lesson bodies (`content/en-US/`) of each course.
+- `src/glossary/` and `src/learning-paths/`: the per-course glossary terms and the three learning paths.
+- `src/lib/` (progress, analytics events, page helpers) and `src/i18n/` (interface strings).
+- `quizzes/` and `sources/`: the review quizzes and the source ledgers.
+- `scripts/`: the checks above and the deployment helpers. `.github/gh-pages/` holds the deployment configs.
+- `OUTLINE.md`, `DESIGN.md` and `COURSE-REVIEW.md`: the course route, the design rules and the review notes.
+
 ## PostHog events
 
 When PostHog is loaded and the visitor has not opted out, the progress writer sends two events. Both are sent from the progress store in `src/lib/progress.ts`, through the site's capture wrapper in `src/lib/posthog-events.ts`.
