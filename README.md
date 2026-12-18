@@ -37,7 +37,7 @@ The content checks (`check:content`, `check:quizzes`, `check:sources`) are descr
 
 ## PostHog events
 
-When PostHog is loaded and the visitor has not opted out, the progress writer sends two events. Both are sent from the progress store in `src/lib/progress.ts`, through the site's capture wrapper in `src/lib/posthog-events.ts`.
+When PostHog is loaded (it loads only after the visitor accepts analytics in the cookie popup) and the visitor has not opted out, the progress writer sends two events. Both are sent from the progress store in `src/lib/progress.ts`, through the site's capture wrapper in `src/lib/posthog-events.ts`.
 
 | Event | Properties | Sent when |
 |-------|------------|-----------|

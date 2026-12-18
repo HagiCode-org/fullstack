@@ -47,6 +47,7 @@ Requires Node.js 24 or newer (`engines`).
 - Every fact a lesson states is recorded in its course's ledger in `sources/`. External links must use https on a host listed in `sources/official-hosts.json` and appear in that lesson's ledger entry.
 - The outline, the lesson bodies and the quizzes are cross-checked by `check-outline-sync`, `check:content` and `check:quizzes`.
 - Analytics: the progress store sends only `lesson_marked_read` and `course_completed`, with public course and lesson ids. Never send lesson text, notes, URLs or raw storage contents. A `data-ga-*` click may also produce `cta_click`; dashboards must not add these events to `cta_click` counts (see `README.md`).
+- Consent: PostHog, Google Analytics and 51LA are composed in `src/layouts/BaseLayout.astro` behind one `CookieConsent` popup, and each loads only after the visitor accepts. `astro.config.mjs` turns off Hagilight's own PostHog (`analytics.posthog.enabled: false`); keep it off, or PostHog loads twice and a second popup appears.
 - Progress is kept in the browser only. Blocked storage or a failed write leaves progress working in memory and sends nothing.
 - Do not commit `package-lock.json`, `.env` files or a registry mirror URL.
 - Git: workflow form `local-hub-source` (see `hagi:repo-workflow`). Commit on `main` and `git push origin main` to the NAS hub. `.gitea/workflows/sync-main.yml` relays `main` to GitHub (fast-forward only, on push and every 30 minutes). Never push to the GitHub remote directly, and never force-push.
@@ -59,7 +60,7 @@ Requires Node.js 24 or newer (`engines`).
 ## Package Management
 
 - The repository uses pnpm, pinned in `package.json` `packageManager`. Run `corepack enable` once, then `pnpm install`. `pnpm-lock.yaml` is the only lockfile.
-- Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (`fsevents: false`); review any new dependency with an install script and add it there.
+- Settings live in `pnpm-workspace.yaml`. `allowBuilds` lists the dependencies whose install scripts may run (`fsevents: false`); review any new dependency with an install script and add it there. `overrides` there pins patched versions of transitive packages (security pins, advisories noted in the file; it replaces npm's `overrides` field). `minimumReleaseAgeExclude` exempts `@hagicode/*` from pnpm's minimum release age.
 - A local registry mirror belongs in `~/.npmrc` only. `pnpm run check:registry` fails on any non-`registry.npmjs.org` tarball in the lockfile and on mirror hosts in tracked files.
 - Undeclared imports fail under pnpm's strict layout: declare the package instead of hoisting it.
 
