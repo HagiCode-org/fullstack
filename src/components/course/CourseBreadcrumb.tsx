@@ -6,7 +6,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb"
+} from "@hagicode/ui/breadcrumb"
 import type { Crumb } from "./types"
 
 interface CourseBreadcrumbProps {

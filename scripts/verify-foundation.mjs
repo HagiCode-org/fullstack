@@ -159,7 +159,8 @@ const css = stylesheetFile ? readFileSync(stylesheetFile, 'utf8') : '';
 for (const token of SHADCN_TOKENS) {
   expect(css.includes(`--${token}:`), `linked stylesheet is missing the shadcn token --${token}`);
 }
-expect(css.includes('.bg-card{'), 'linked stylesheet is missing the bg-card utility');
+// Tailwind groups .bg-card with its /90 variant in one selector list, so match the list and the token it sets.
+expect(/\.bg-card(?:,[^{]*)?\{background-color:var\(--card\)\}/u.test(css), 'linked stylesheet is missing the bg-card utility');
 expect(/--color-accent:#1d4ed8\b/u.test(css), 'linked stylesheet must keep the legacy link colour --color-accent:#1d4ed8');
 
 // Discovery files produced by Hagilight, and the public/ directory free of forbidden files.

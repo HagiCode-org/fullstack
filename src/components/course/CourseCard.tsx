@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge"
-import { Card, CardContent } from "@/components/ui/card"
+import { Badge } from "@hagicode/ui/badge"
+import { Card, CardContent } from "@hagicode/ui/card"
 import { cn } from "@/lib/utils"
 import { ContinueButton } from "./ContinueButton"
 import { ElectiveBadge } from "./ElectiveBadge"

@@ -1,4 +1,4 @@
-import { Progress } from "@/components/ui/progress"
+import { Progress } from "@hagicode/ui/progress"
 import { formatText } from "@/lib/format"
 import { cn } from "@/lib/utils"
 import { hookProps } from "./hooks"

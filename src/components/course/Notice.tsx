@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { CircleAlertIcon } from "lucide-react"
-import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Alert, AlertDescription } from "@hagicode/ui/alert"
 import { hookProps } from "./hooks"
 
 interface NoticeProps {
@@ -15,7 +15,7 @@ export function Notice({ children, storage = false, hidden = false }: NoticeProp
   return (
     <Alert className="text-sm" hidden={hidden} {...(storage ? hookProps("storageNotice") : {})}>
       <CircleAlertIcon aria-hidden="true" />
-      <AlertDescription className="text-foreground">{children}</AlertDescription>
+      <AlertDescription className="text-foreground text-balance md:text-pretty">{children}</AlertDescription>
     </Alert>
   )
 }

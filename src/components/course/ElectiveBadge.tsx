@@ -1,4 +1,4 @@
-import { Badge } from "@/components/ui/badge"
+import { Badge } from "@hagicode/ui/badge"
 
 // The badge that marks an optional course or lesson (选修). The label is the interface string for the page's locale.
 export function ElectiveBadge({ label }: { label: string }) {

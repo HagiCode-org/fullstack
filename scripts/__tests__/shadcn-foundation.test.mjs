@@ -27,7 +27,8 @@ const PINNED_CONFIG = {
   menuAccent: 'bold',
 };
 
-const SEED_COMPONENTS = ['button', 'card'];
+// Card, Badge and the other shared primitives now come from @hagicode/ui; the button stays local as a thin wrapper (press feel).
+const SEED_COMPONENTS = ['button'];
 const SEED_DIR = 'src/components/ui';
 const UTILS_PATH = 'src/lib/utils.ts';
 const GLOBAL_CSS = 'src/styles/global.css';
@@ -221,11 +222,11 @@ describe('shadcn foundation in the repository', () => {
 
   it('names a seed import that the manifest does not declare', async () => {
     const manifest = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
-    delete manifest.dependencies['radix-ui'];
+    delete manifest.dependencies['@hagicode/ui'];
     const failures = await collectFailures(root, { manifest });
     assert.ok(
-      failures.some((message) => message.includes('"radix-ui"') && message.includes('not declared in package.json')),
-      `expected a failure naming radix-ui, got: ${failures.join('; ')}`,
+      failures.some((message) => message.includes('"@hagicode/ui"') && message.includes('not declared in package.json')),
+      `expected a failure naming @hagicode/ui, got: ${failures.join('; ')}`,
     );
   });
 });
@@ -234,9 +235,9 @@ describe('shadcn foundation guard catches breakage', () => {
   it('names a deleted seed component', async () => {
     const dir = await copyFoundation();
     try {
-      await rm(path.join(dir, SEED_DIR, 'card.tsx'));
+      await rm(path.join(dir, SEED_DIR, 'button.tsx'));
       const failures = await collectFailures(dir);
-      assert.ok(failures.some((message) => message.includes('seed component card is missing')), failures.join('; '));
+      assert.ok(failures.some((message) => message.includes('seed component button is missing')), failures.join('; '));
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

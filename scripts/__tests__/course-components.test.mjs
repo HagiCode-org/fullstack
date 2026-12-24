@@ -35,8 +35,8 @@ export function tier2Failures(file, source, { tier1Exists, tier2Exists }) {
       }
       continue;
     }
-    if (specifier.startsWith('@/components/ui/')) {
-      const name = specifier.slice('@/components/ui/'.length);
+    if (specifier.startsWith('@/components/ui/') || specifier.startsWith('@hagicode/ui/')) {
+      const name = specifier.slice(specifier.indexOf('/ui/') + '/ui/'.length);
       if (!tier1Exists(name)) {
         failures.push(`${file} imports tier 1 primitive "${specifier}", which does not exist (rule: every tier 1 primitive a tier 2 file imports must exist)`);
       }
@@ -80,13 +80,17 @@ export function repositoryFailures(base) {
   const failures = [];
   const rel = (file) => path.relative(base, file).split(path.sep).join('/');
   const tier1Names = new Set(listFiles(path.join(base, TIER1_DIR), ['.tsx']).map((file) => path.basename(file, '.tsx')));
+  // Primitives the design system package ships (@hagicode/ui/<name>), read from its installed dist.
+  const packagePrimitives = new Set(
+    listFiles(path.join(base, 'node_modules/@hagicode/ui/dist'), ['.js']).map((file) => path.basename(file, '.js')),
+  );
   const tier2Names = new Set(
     listFiles(path.join(base, TIER2_DIR), ['.ts', '.tsx']).map((file) => path.basename(file).replace(/\.(tsx?|ts)$/u, '')),
   );
   for (const file of listFiles(path.join(base, TIER2_DIR), ['.ts', '.tsx'])) {
     failures.push(
       ...tier2Failures(rel(file), readFileSync(file, 'utf8'), {
-        tier1Exists: (name) => tier1Names.has(name),
+        tier1Exists: (name) => tier1Names.has(name) || packagePrimitives.has(name),
         tier2Exists: (name) => tier2Names.has(name),
       }),
     );
