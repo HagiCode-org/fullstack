@@ -72,7 +72,7 @@ The tutorial has **12 courses and 97 lessons**: 10 main courses and 2 electives.
 | 11 | Run Ready-Made Apps with Docker (elective) | `docker-self-hosted-apps` | 7 |
 | 12 | The Same App in Another Language (elective) | `another-language` | 8 |
 
-Each course page shows its estimated total time and what you will get from the course. Each lesson shows its reading time (10 to 45 minutes) and "what you will get" from it. Lessons introduce at most three new terms; each term links to the course's entry on the **glossary page** (`/glossary/`), which lists every course's terms with a one-sentence explanation and an analogy.
+Each course page shows its estimated total time and what you will get from the course. Each lesson shows its reading time (10 to 40 minutes) and "what you will get" from it. Lessons introduce at most three new terms; each term links to the course's entry on the **glossary page** (`/glossary/`), which lists every course's terms with a one-sentence explanation and an analogy.
 
 Lesson bodies are written in English (en-US) only. Other interface languages show the English lesson with a notice, as described above.
 
