@@ -174,11 +174,11 @@ importers:
         specifier: ^7.1.0
         version: 7.1.0(@types/node@24.19.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(jiti@2.7.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(yaml@2.9.1)
       '@hagicode/hagilight':
-        specifier: 0.32.2
-        version: 0.32.2(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.34.1
+        version: 0.34.1(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
       '@hagicode/hagilight-core':
-        specifier: 0.32.2
-        version: 0.32.2(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+        specifier: 0.34.1
+        version: 0.34.1(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
       '@hagicode/ui':
         specifier: 0.7.0
         version: 0.7.0(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shadcn@4.22.1)(tailwindcss@4.3.3)(unified@11.0.5)(unist-util-visit@5.1.0)
@@ -623,16 +623,19 @@ packages:
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
 
-  '@hagicode/hagilight-core@0.32.2':
-    resolution: {integrity: sha512-b5Vy1dn8/mvVRe6+jEj3UvUtp1qSkmp9X0cuvTRFinBKKy+1uj5Abc8uhybfuVjp6TXp8jMzZ2por6AuMHPmKQ==}
+  '@hagicode/hagilight-core@0.34.1':
+    resolution: {integrity: sha512-cIW4jo0/d0pkfNKDmaYmMnii95uklmIEChP9gSY0H7G2xl1YDvYRO2/AYZAIygECxHgMfwetLPW4XdZ6i1BQNA==}
     peerDependencies:
       astro: '>=7'
+      vite: ~8.3.7
     peerDependenciesMeta:
       astro:
         optional: true
+      vite:
+        optional: true
 
-  '@hagicode/hagilight@0.32.2':
-    resolution: {integrity: sha512-R/ioj8SEvrlj+eCr0keGmHnJPDsz0IhPhGl5qmjmVKjZyGRIOa/7ifA8iG98BWpSK0flgJdX5AgeZSUPxcgPDQ==}
+  '@hagicode/hagilight@0.34.1':
+    resolution: {integrity: sha512-Sl6KAsnmcGQj5SmyLZn9kZCI46x3+zYAInHHoJ3LqcTRufsaKACJBOsn1jjXQq35d00Z1xf1DZJmHUmjTYGlug==}
     peerDependencies:
       astro: '>=7'
 
@@ -4675,17 +4678,20 @@ snapshots:
 
   '@floating-ui/utils@0.2.12': {}
 
-  '@hagicode/hagilight-core@0.32.2(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@hagicode/hagilight-core@0.34.1(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/rss': 4.0.19
     optionalDependencies:
       astro: 7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
+      vite: 8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
 
-  '@hagicode/hagilight@0.32.2(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
+  '@hagicode/hagilight@0.34.1(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       '@astrojs/sitemap': 3.7.4
-      '@hagicode/hagilight-core': 0.32.2(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
+      '@hagicode/hagilight-core': 0.34.1(astro@7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))(vite@8.3.8(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1))
       astro: 7.4.0(@types/node@24.19.2)(jiti@2.7.0)(yaml@2.9.1)
+    transitivePeerDependencies:
+      - vite
 
   '@hagicode/ui@0.7.0(lucide-react@1.59.0(@types/react@19.3.0)(react@19.3.1))(radix-ui@1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(shadcn@4.22.1)(tailwindcss@4.3.3)(unified@11.0.5)(unist-util-visit@5.1.0)':
     dependencies:
