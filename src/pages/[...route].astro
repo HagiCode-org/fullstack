@@ -1,4 +1,5 @@
 ---
+import QQGroup from '@hagicode/hagilight-core/QQGroup';
 import { getCollection, render } from 'astro:content';
 import { CourseBreadcrumb } from '@/components/course/CourseBreadcrumb';
 import { CourseCard } from '@/components/course/CourseCard';
@@ -99,7 +100,12 @@ const island = buildProgressIsland(locale, { courseId: course?.id, lessonId: les
   <BaseLayout title={`${SITE_NAME}: ${ui.homeSloganLead}${ui.homeSloganHero}`} description={SITE_DESCRIPTION} route={route} width="wide">
     <div class="flex flex-col gap-12 lg:gap-16">
       <header class="grid gap-10 border-b pb-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-end lg:gap-x-8 lg:pb-14">
-        <HomeSlogan lead={ui.homeSloganLead} hero={ui.homeSloganHero} sub={ui.homeSloganSub} purpose={ui.homePurpose} />
+        <div>
+          <HomeSlogan lead={ui.homeSloganLead} hero={ui.homeSloganHero} sub={ui.homeSloganSub} purpose={ui.homePurpose} />
+          <div class="mt-4 [--hagilight-qq-accent:var(--primary)] [--hagilight-qq-on-accent:var(--primary-foreground)] [--hagilight-qq-surface:var(--card)] [--hagilight-qq-text:var(--card-foreground)]">
+            <QQGroup locale={locale} />
+          </div>
+        </div>
         <HomeSteps heading={ui.homeStepsHeading} steps={[ui.homeStep1, ui.homeStep2, ui.homeStep3, ui.homeStep4]} />
       </header>
       <section aria-labelledby="home-courses-heading" class="flex flex-col gap-6">
