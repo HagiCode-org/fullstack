@@ -46,6 +46,7 @@ Requires Node.js 24 or newer (`engines`).
 
 - Every fact a lesson states is recorded in its course's ledger in `sources/`. External links must use https on a host listed in `sources/official-hosts.json` and appear in that lesson's ledger entry.
 - The outline, the lesson bodies and the quizzes are cross-checked by `check-outline-sync`, `check:content` and `check:quizzes`.
+- Shared UI primitives come from `@hagicode/ui/<name>`. `src/styles/global.css` imports `@hagicode/ui/source.css` and keeps the site's own tokens. The one local primitive is `src/components/ui/button.tsx`, a wrapper that changes the package button's press effect; import buttons from `@/components/ui/button`.
 - Analytics: the progress store sends only `lesson_marked_read` and `course_completed`, with public course and lesson ids. Never send lesson text, notes, URLs or raw storage contents. A `data-ga-*` click may also produce `cta_click`; dashboards must not add these events to `cta_click` counts (see `README.md`).
 - Consent: PostHog, Google Analytics and 51LA are composed in `src/layouts/BaseLayout.astro` behind one `CookieConsent` popup, and each loads only after the visitor accepts. `astro.config.mjs` turns off Hagilight's own PostHog (`analytics.posthog.enabled: false`); keep it off, or PostHog loads twice and a second popup appears.
 - Progress is kept in the browser only. Blocked storage or a failed write leaves progress working in memory and sends nothing.
