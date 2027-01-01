@@ -23,6 +23,7 @@ import { courses } from '@/courses/registry';
 import { uiStringsFor } from '@/i18n/ui';
 import { routePath, switchLocale, type Route } from '@/lib/routes';
 import { THEME_STORAGE_KEY } from '@/lib/theme';
+import { resolveHeader } from '@hagicode/hagilight-core/header';
 import '@/styles/global.css';
 
 interface Props {
@@ -62,6 +63,12 @@ const alternates = [
     attrs: { rel: 'alternate', hreflang: 'x-default', href: pageUrl(switchLocale(route, DEFAULT_LOCALE)) },
   },
 ];
+
+// Built-in HagiCode links (Download, Product Docs, GitHub). This site has no equivalent of any of them, so all three show.
+const sharedHeader = resolveHeader(locale, {
+  links: { siteId: 'fullstack', overrides: { github: { href: 'https://github.com/HagiCode-org/fullstack' } } },
+});
+const builtIns = [...sharedHeader.actions, ...(sharedHeader.github ? [sharedHeader.github] : [])];
 
 const courseSwitcher: SwitcherItem[] = courses.map((course) => ({
   id: course.id,
@@ -122,6 +129,7 @@ const languageSwitcher: SwitcherItem[] = SUPPORTED_LOCALES.map((code) => ({
       glossaryLabel={ui.glossaryLabel}
       glossaryHref={routePath({ kind: 'glossary', locale })}
       glossaryCurrent={route.kind === 'glossary'}
+      builtIns={builtIns}
     />
     <!-- The workbench: an optional sidebar pane beside the main pane. The sidebar stacks above main below lg. From xl the
          panes sit on three tracks: the outer two flex, so the outline and the optional "On this page" rail stay beside the

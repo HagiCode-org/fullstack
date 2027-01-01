@@ -6,6 +6,7 @@
 
 <script>
   import { HOOK } from '@/components/course/hooks';
+  import { setThemeMode } from '@hagicode/hagilight-core/theme';
   import { THEME_STORAGE_KEY, isTheme, nextTheme, resolveTheme, type Theme } from '@/lib/theme';
 
   const root = document.documentElement;
@@ -20,13 +21,6 @@
       return null;
     }
   };
-  const writeStored = (theme: Theme) => {
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, theme);
-    } catch {
-      // The switch still applies to this page.
-    }
-  };
 
   const apply = (theme: Theme) => {
     root.dataset.theme = theme;
@@ -37,8 +31,9 @@
     toggle.hidden = false;
     toggle.addEventListener('click', () => {
       const theme = nextTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+      // Stores the choice under the same key and applies it, through hagilight-core.
+      setThemeMode(theme, { storageKey: THEME_STORAGE_KEY });
       apply(theme);
-      writeStored(theme);
     });
   });
 
