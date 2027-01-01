@@ -48,8 +48,9 @@ export function SiteHeader({ siteName, homeHref, courseLabel, courses, languageL
           >
             {glossaryLabel}
           </a>
+        </div>
           {builtIns.length > 0 && (
-            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 max-sm:order-last max-sm:w-full">
               {builtIns.map((link) => (
                 <a
                   key={link.id}
@@ -66,7 +67,6 @@ export function SiteHeader({ siteName, homeHref, courseLabel, courses, languageL
               ))}
             </div>
           )}
-        </div>
         <ThemeToggle label={themeLabel} className="sm:order-last" />
         <div className="flex shrink-0 items-center gap-1 max-sm:w-full max-sm:justify-between sm:ml-auto sm:gap-3">
           <SwitcherMenu label={courseLabel} items={courses} />
